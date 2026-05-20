@@ -60,7 +60,9 @@ export default function Navbar() {
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href={`mailto:${personal.email}`}
+            href={personal.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-primary cursor-none text-xs px-5 py-2.5"
           >
             Hire Me ↗
@@ -108,7 +110,10 @@ export default function Navbar() {
                 </motion.div>
               ))}
               <motion.a
-                href={`mailto:${personal.email}`}
+                href={personal.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: navLinks.length * 0.06 }}

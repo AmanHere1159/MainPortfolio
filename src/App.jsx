@@ -50,20 +50,28 @@ function CustomCursor() {
       }
     };
 
-    window.addEventListener('mousemove', moveCursor);
+    const handleMouseOver = (e) => {
+      const target = e.target.closest('a, button, [class*="cursor-none"], input, textarea, select, label');
+      if (target) {
+        onEnterLink();
+      }
+    };
 
-    const interactables = document.querySelectorAll('a, button, [class*="cursor-none"]');
-    interactables.forEach((el) => {
-      el.addEventListener('mouseenter', onEnterLink);
-      el.addEventListener('mouseleave', onLeaveLink);
-    });
+    const handleMouseOut = (e) => {
+      const target = e.target.closest('a, button, [class*="cursor-none"], input, textarea, select, label');
+      if (target) {
+        onLeaveLink();
+      }
+    };
+
+    window.addEventListener('mousemove', moveCursor);
+    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mouseout', handleMouseOut);
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
-      interactables.forEach((el) => {
-        el.removeEventListener('mouseenter', onEnterLink);
-        el.removeEventListener('mouseleave', onLeaveLink);
-      });
+      window.removeEventListener('mouseover', handleMouseOver);
+      window.removeEventListener('mouseout', handleMouseOut);
     };
   }, []);
 

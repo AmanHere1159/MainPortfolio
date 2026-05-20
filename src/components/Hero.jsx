@@ -132,22 +132,23 @@ export default function Hero() {
           animate="show"
           className="flex flex-wrap items-center gap-4 mb-16"
         >
+          <motion.a
+            href={personal.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="btn-primary cursor-none"
+          >
+            Hire Me ↗
+          </motion.a>
           <Link to="work" smooth duration={700} offset={-80} className="cursor-none">
-            <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="btn-primary cursor-none"
-            >
-              View My Work
-            </motion.button>
-          </Link>
-          <Link to="contact" smooth duration={700} offset={-80} className="cursor-none">
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
               className="btn-outline cursor-none"
             >
-              Let's Talk
+              View My Work
             </motion.button>
           </Link>
         </motion.div>
